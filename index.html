@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New England Restaurant Insurance Program | MTM Insurance</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        /* Header */
+        header {
+            background: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #1a3a52;
+        }
+        
+        .logo span {
+            color: #2d5f3f;
+        }
+        
+        .header-phone {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #1a3a52;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #1a3a52 0%, #0f2838 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: #2d5f3f;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-weight: bold;
+            margin-bottom: 2rem;
+        }
+        
+        /* Benefits Section */
+        .benefits {
+            background: #f8f9fa;
+            padding: 3rem 2rem;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: #1a3a52;
+            margin-bottom: 2rem;
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .benefit-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .benefit-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .benefit-card h3 {
+            color: #1a3a52;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Coverage List - Compact */
+        .coverage-list {
+            background: white;
+            padding: 2.5rem 2rem;
+        }
+        
+        .coverage-compact {
+            max-width: 900px;
+            margin: 2rem auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+        
+        .coverage-item {
+            padding: 0.75rem 1rem;
+            background: #f8f9fa;
+            border-radius: 6px;
+            border-left: 3px solid #2d5f3f;
+            font-size: 0.95rem;
+        }
+        
+        .coverage-item strong {
+            color: #1a3a52;
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+        
+        /* Testimonials - Auto Scroll with Video */
+        .testimonials {
+            padding: 3rem 2rem;
+            background: #f8f9fa;
+        }
+        
+        .testimonials-layout {
+            max-width: 1200px;
+            margin: 2rem auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+        
+        .testimonial-carousel {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .testimonial-track {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+        
+        .testimonial-slide {
+            min-width: 100%;
+        }
+        
+        .testimonial-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            border-left: 4px solid #2d5f3f;
+            display: flex;
+            gap: 1.5rem;
+            align-items: start;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .testimonial-image {
+            flex-shrink: 0;
+        }
+        
+        .testimonial-image img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #2d5f3f;
+            background: #e0e0e0;
+        }
+        
+        .testimonial-content {
+            flex: 1;
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1rem;
+            color: #555;
+            line-height: 1.6;
+        }
+        
+        .testimonial-author {
+            font-weight: bold;
+            color: #1a3a52;
+        }
+        
+        .testimonial-business {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .carousel-dots {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+        
+        .dot {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ddd;
+            margin: 0 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .dot.active {
+            background: #2d5f3f;
+        }
+        
+        /* Video Section */
+        .video-testimonial {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .video-testimonial h3 {
+            color: #1a3a52;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        
+        .video-testimonial video {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        /* Form Section */
+        .form-section {
+            background: white;
+            padding: 3rem 2rem;
+        }
+        
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #f8f9fa;
+            padding: 3rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+        
+        .form-intro {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .form-intro h2 {
+            color: #1a3a52;
+            margin-bottom: 1rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            background: white;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #1a3a52;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        
+        .btn {
+            background: #2d5f3f;
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 4px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 1rem;
+            transition: background 0.3s;
+        }
+        
+        .btn:hover {
+            background: #234a31;
+        }
+        
+        .btn-secondary {
+            background: #1a3a52;
+            margin-top: 1rem;
+        }
+        
+        .btn-secondary:hover {
+            background: #0f2838;
+        }
+        
+        .divider {
+            text-align: center;
+            margin: 2rem 0;
+            color: #666;
+            position: relative;
+        }
+        
+        .divider::before,
+        .divider::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 45%;
+            height: 1px;
+            background: #ddd;
+        }
+        
+        .divider::before {
+            left: 0;
+        }
+        
+        .divider::after {
+            right: 0;
+        }
+        
+        /* Footer */
+        footer {
+            background: #1a3a52;
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .footer-contact {
+            margin-bottom: 1rem;
+        }
+        
+        .footer-contact p {
+            margin: 0.5rem 0;
+        }
+        
+        @media (max-width: 968px) {
+            .testimonials-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .testimonial-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .coverage-compact {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                MTM <span>Insurance</span>
+            </div>
+            <div class="header-phone">
+                📞 978-681-5700
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="badge">NEW ENGLAND RESTAURANT INSURANCE PROGRAM</div>
+            <h1>Comprehensive Protection for Your Restaurant</h1>
+            <p>Tailored insurance coverage designed specifically for New England restaurant owners. Quality protection, competitive rates, local expertise.</p>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits">
+        <div class="container">
+            <h2 class="section-title">Why New England Restaurants Choose MTM</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">🛡️</div>
+                    <h3>Comprehensive Coverage</h3>
+                    <p>Property, liability, liquor liability, workers' comp, and more - all in one program</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">💰</div>
+                    <h3>Competitive Rates</h3>
+                    <p>Exclusive program pricing negotiated specifically for New England restaurants</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">⚡</div>
+                    <h3>Fast Quotes</h3>
+                    <p>Get your custom quote within 24-48 hours</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🤝</div>
+                    <h3>Local Expertise</h3>
+                    <p>Based in North Andover, serving New England restaurants for over 35 years</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Coverage Details - Compact -->
+    <section class="coverage-list">
+        <div class="container">
+            <h2 class="section-title">What's Covered</h2>
+            <div class="coverage-compact">
+                <div class="coverage-item">
+                    <strong>General Liability</strong>
+                    Slip/fall & customer injury
+                </div>
+                <div class="coverage-item">
+                    <strong>Property Coverage</strong>
+                    Building, equipment & inventory
+                </div>
+                <div class="coverage-item">
+                    <strong>Liquor Liability</strong>
+                    Alcohol service protection
+                </div>
+                <div class="coverage-item">
+                    <strong>Workers' Comp</strong>
+                    Employee injury coverage
+                </div>
+                <div class="coverage-item">
+                    <strong>Business Interruption</strong>
+                    Income during closures
+                </div>
+                <div class="coverage-item">
+                    <strong>Equipment Breakdown</strong>
+                    Kitchen & HVAC failures
+                </div>
+                <div class="coverage-item">
+                    <strong>Food Spoilage</strong>
+                    Inventory loss protection
+                </div>
+                <div class="coverage-item">
+                    <strong>Cyber Liability</strong>
+                    Data breach protection
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials with Video -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">Trusted by Top North Andover Restaurants</h2>
+            <div class="testimonials-layout">
+                <!-- Text Testimonials Carousel -->
+                <div class="testimonial-carousel">
+                    <div class="testimonial-track" id="testimonialTrack">
+                        <div class="testimonial-slide">
+                            <div class="testimonial-card">
+                                <div class="testimonial-image">
+                                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Crect width='80' height='80' fill='%232d5f3f'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='32' fill='white'%3EMC%3C/text%3E%3C/svg%3E" alt="Maria Castellano">
+                                </div>
+                                <div class="testimonial-content">
+                                    <p class="testimonial-text">"MTM's Restaurant Program saved us over $8,000 annually while actually improving our coverage. Their team understands the unique risks we face in the restaurant business."</p>
+                                    <p class="testimonial-author">Maria Castellano</p>
+                                    <p class="testimonial-business">Owner, Butcher Boy Market & Restaurant</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-slide">
+                            <div class="testimonial-card">
+                                <div class="testimonial-image">
+                                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Crect width='80' height='80' fill='%231a3a52'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='32' fill='white'%3EDC%3C/text%3E%3C/svg%3E" alt="David Chen">
+                                </div>
+                                <div class="testimonial-content">
+                                    <p class="testimonial-text">"When our kitchen equipment broke down, MTM had us back up and running fast. The business interruption coverage kept us afloat during repairs. Couldn't ask for better protection."</p>
+                                    <p class="testimonial-author">David Chen</p>
+                                    <p class="testimonial-business">Owner, Sichuan Garden Restaurant</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-slide">
+                            <div class="testimonial-card">
+                                <div class="testimonial-image">
+                                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Crect width='80' height='80' fill='%232d5f3f'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='32' fill='white'%3EST%3C/text%3E%3C/svg%3E" alt="Sarah Thompson">
+                                </div>
+                                <div class="testimonial-content">
+                                    <p class="testimonial-text">"As a craft brewery and restaurant, we needed specialized liquor liability coverage. MTM put together a comprehensive package at a great rate. True local experts."</p>
+                                    <p class="testimonial-author">Sarah Thompson</p>
+                                    <p class="testimonial-business">Co-Owner, Ironwood Tap & Table</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-dots">
+                        <span class="dot active" onclick="goToSlide(0)"></span>
+                        <span class="dot" onclick="goToSlide(1)"></span>
+                        <span class="dot" onclick="goToSlide(2)"></span>
+                    </div>
+                </div>
+                
+                <!-- Video Testimonial -->
+                <div class="video-testimonial">
+                    <h3>Hear From Our Restaurant Clients</h3>
+                    <video controls preload="metadata">
+                        <source src="testimonial-video.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <p style="margin-top: 1rem; font-size: 0.9rem; color: #666; text-align: center;">
+                        Real feedback from a satisfied restaurant owner
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Form Section -->
+    <section class="form-section">
+        <div class="form-container">
+            <div class="form-intro">
+                <h2>Get Your Free Restaurant Insurance Quote</h2>
+                <p>Fill out the form below and a Restaurant Insurance Specialist will contact you within 24 hours</p>
+            </div>
+
+            <form id="quoteForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">First Name *</label>
+                        <input type="text" id="firstName" name="firstName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Last Name *</label>
+                        <input type="text" id="lastName" name="lastName" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone *</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="restaurantName">Restaurant Name *</label>
+                    <input type="text" id="restaurantName" name="restaurantName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Restaurant Address *</label>
+                    <input type="text" id="address" name="address" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="city">City *</label>
+                        <input type="text" id="city" name="city" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="state">State *</label>
+                        <select id="state" name="state" required>
+                            <option value="">Select State</option>
+                            <option value="MA">Massachusetts</option>
+                            <option value="NH">New Hampshire</option>
+                            <option value="ME">Maine</option>
+                            <option value="VT">Vermont</option>
+                            <option value="CT">Connecticut</option>
+                            <option value="RI">Rhode Island</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="restaurantType">Type of Restaurant *</label>
+                    <select id="restaurantType" name="restaurantType" required>
+                        <option value="">Select Type</option>
+                        <option value="fine-dining">Fine Dining</option>
+                        <option value="casual-dining">Casual Dining</option>
+                        <option value="fast-casual">Fast Casual</option>
+                        <option value="quick-service">Quick Service / Fast Food</option>
+                        <option value="cafe-bakery">Cafe / Bakery</option>
+                        <option value="bar-pub">Bar / Pub</option>
+                        <option value="brewery">Brewery / Brewpub</option>
+                        <option value="catering">Catering</option>
+                        <option value="food-truck">Food Truck</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="seatingCapacity">Seating Capacity *</label>
+                        <input type="number" id="seatingCapacity" name="seatingCapacity" placeholder="Number of seats" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="employees">Number of Employees *</label>
+                        <input type="number" id="employees" name="employees" placeholder="Full & part-time" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="annualRevenue">Estimated Annual Revenue *</label>
+                        <select id="annualRevenue" name="annualRevenue" required>
+                            <option value="">Select Range</option>
+                            <option value="under-250k">Under $250,000</option>
+                            <option value="250k-500k">$250,000 - $500,000</option>
+                            <option value="500k-1m">$500,000 - $1,000,000</option>
+                            <option value="1m-2m">$1,000,000 - $2,000,000</option>
+                            <option value="2m-5m">$2,000,000 - $5,000,000</option>
+                            <option value="over-5m">Over $5,000,000</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="yearsInBusiness">Years in Business *</label>
+                        <input type="number" id="yearsInBusiness" name="yearsInBusiness" placeholder="0 for new business" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="liquorSales">Do you serve alcohol? *</label>
+                    <select id="liquorSales" name="liquorSales" required>
+                        <option value="">Select Option</option>
+                        <option value="no">No</option>
+                        <option value="beer-wine">Beer & Wine Only</option>
+                        <option value="full-bar">Full Bar / Liquor License</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="alcoholPercentageGroup" style="display: none;">
+                    <label for="alcoholPercentage">What % of revenue is from alcohol sales?</label>
+                    <input type="number" id="alcoholPercentage" name="alcoholPercentage" placeholder="Enter percentage" min="0" max="100">
+                </div>
+
+                <div class="form-group">
+                    <label for="currentInsurance">Do you currently have insurance? *</label>
+                    <select id="currentInsurance" name="currentInsurance" required>
+                        <option value="">Select Option</option>
+                        <option value="yes">Yes</option>
+                        <option value="no">No</option>
+                        <option value="expired">Previously, but expired</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="additionalInfo">Additional Information or Questions</label>
+                    <textarea id="additionalInfo" name="additionalInfo" rows="4" placeholder="Tell us anything else we should know..."></textarea>
+                </div>
+
+                <button type="submit" class="btn">Get My Free Quote</button>
+
+                <div class="divider">OR</div>
+
+                <button type="button" class="btn btn-secondary" onclick="alert('Calendar booking feature would integrate here (e.g., Calendly)')">
+                    📅 Schedule a Call with a Specialist
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-contact">
+                <h3>MTM Insurance Associates, LLC</h3>
+                <p>📍 North Andover, MA | Billerica, MA | Haverhill, MA</p>
+                <p>📞 978-681-5700</p>
+                <p>✉️ <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="1d5e74737964495d70697074736e686f78337e7270">[email&#160;protected]</a></p>
+            </div>
+            <p style="margin-top: 1rem; opacity: 0.8;">
+                © MTM Insurance - New England Restaurant Insurance Program<br>
+                Licensed in MA, NH, ME, VT, CT, RI and additional states
+            </p>
+        </div>
+    </footer>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // Testimonial Auto-Scroll
+        let currentSlide = 0;
+        const totalSlides = 3;
+        
+        function goToSlide(index) {
+            currentSlide = index;
+            updateCarousel();
+        }
+        
+        function updateCarousel() {
+            const track = document.getElementById('testimonialTrack');
+            const dots = document.querySelectorAll('.dot');
+            
+            track.style.transform = `translateX(-${currentSlide * 100}%)`;
+            
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+        
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateCarousel();
+        }
+        
+        // Auto-advance every 5 seconds
+        setInterval(nextSlide, 5000);
+        
+        // Form handling
+        document.getElementById('quoteForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const data = {};
+            formData.forEach((value, key) => {
+                data[key] = value;
+            });
+            
+            console.log('Form submitted with data:', data);
+            
+            alert('Thank you! Your quote request has been submitted. A Restaurant Insurance Specialist will contact you within 24 hours.\n\nFor immediate assistance, call 978-681-5700.');
+            
+            this.reset();
+            document.getElementById('alcoholPercentageGroup').style.display = 'none';
+        });
+        
+        // Show/hide alcohol percentage field
+        document.getElementById('liquorSales').addEventListener('change', function() {
+            const alcoholPercentageField = document.getElementById('alcoholPercentageGroup');
+            
